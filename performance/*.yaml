@@ -1,0 +1,36 @@
+aws:
+  cloudfront:
+    enabled: true
+    distributionId: 'your-distribution-id'
+  ec2:
+    loadBalancer:
+      enabled: true
+      type: 'application'
+      autoScaling:
+        minInstances: 2
+        maxInstances: 10
+
+database:
+  connectionPooling:
+    max: 20
+    min: 5
+    idleTimeoutMillis: 30000
+
+frontend:
+  optimization:
+    codeSplitting: true
+    lazyLoading: true
+
+api:
+  responseCaching:
+    enabled: true
+    cacheDuration: 300
+
+monitoring:
+  enabled: true
+  provider: 'AWS CloudWatch'
+  metrics:
+    - CPUUtilization
+    - Latency
+    - RequestCount
+    - ErrorRate

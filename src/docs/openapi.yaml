@@ -1,0 +1,146 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  version: 1.0.0
+  description: API documentation for the Enterprise Application
+servers:
+  - url: https://api.example.com
+    description: Production server
+  - url: https://staging.api.example.com
+    description: Staging server
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://linkedin.com/oauth/v2/authorization
+          tokenUrl: https://www.linkedin.com/oauth/v2/accessToken
+          scopes:
+            r_liteprofile: Retrieve your profile information
+            r_emailaddress: Retrieve your email address
+security:
+  - oauth2: []
+paths:
+  /register:
+    post:
+      summary: Register a new user
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Invalid input
+  /login:
+    post:
+      summary: Login a user
+      responses:
+        '200':
+          description: User logged in successfully
+        '401':
+          description: Unauthorized
+  /profile/{id}:
+    get:
+      summary: Get user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the profile to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profile retrieved successfully
+        '404':
+          description: Profile not found
+  /profile/{id}/update:
+    post:
+      summary: Update user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the profile to update
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profile updated successfully
+        '400':
+          description: Invalid input
+  /posts:
+    get:
+      summary: Get all posts
+      responses:
+        '200':
+          description: Posts retrieved successfully
+  /posts/create:
+    post:
+      summary: Create a new post
+      responses:
+        '201':
+          description: Post created successfully
+        '400':
+          description: Invalid input
+  /connections:
+    get:
+      summary: Get user connections
+      responses:
+        '200':
+          description: Connections retrieved successfully
+  /connections/add:
+    post:
+      summary: Add a new connection
+      responses:
+        '201':
+          description: Connection added successfully
+        '400':
+          description: Invalid input
+  /messages:
+    get:
+      summary: Get all messages
+      responses:
+        '200':
+          description: Messages retrieved successfully
+  /messages/send:
+    post:
+      summary: Send a new message
+      responses:
+        '201':
+          description: Message sent successfully
+        '400':
+          description: Invalid input
+  /analytics:
+    get:
+      summary: Get engagement analytics
+      responses:
+        '200':
+          description: Analytics data retrieved successfully
+  /hashtags:
+    get:
+      summary: Get all hashtags
+      responses:
+        '200':
+          description: Hashtags retrieved successfully
+  /hashtags/create:
+    post:
+      summary: Create a new hashtag
+      responses:
+        '201':
+          description: Hashtag created successfully
+        '400':
+          description: Invalid input
+  /feedback:
+    get:
+      summary: Get all feedback
+      responses:
+        '200':
+          description: Feedback retrieved successfully
+  /feedback/submit:
+    post:
+      summary: Submit feedback
+      responses:
+        '201':
+          description: Feedback submitted successfully
+        '400':
+          description: Invalid input

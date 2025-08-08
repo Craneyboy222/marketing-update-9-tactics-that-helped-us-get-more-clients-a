@@ -1,0 +1,2 @@
+ALTER TABLE Connections ADD CONSTRAINT unique_connection UNIQUE (user_id, connection_id);
+ALTER TABLE Posts ADD CONSTRAINT chk_scheduled_time CHECK (scheduled_time IS NULL OR scheduled_time > CURRENT_TIMESTAMP);
